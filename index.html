@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-sky="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rayyaan Jaulim · Civil Engineering</title>
+  <meta name="description" content="Rayyaan Jaulim, civil engineering student at Queen's University. Experience, education and design projects in structures, transportation and coastal engineering.">
+  <link rel="canonical" href="https://rayyaan3004.github.io/">
+  <meta property="og:url" content="https://rayyaan3004.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rayyaan Jaulim · Civil Engineering">
+  <meta property="og:description" content="Civil engineering student at Queen's University. Structures, transportation, coastal design, and code that takes the tedium out of engineering work.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23110e1b'/%3E%3Cpath d='M6 22a10 10 0 0 1 20 0z' fill='%23ff5aa0'/%3E%3Crect x='6' y='17' width='20' height='1.6' fill='%23110e1b'/%3E%3Crect x='6' y='19.6' width='20' height='1.2' fill='%23110e1b'/%3E%3Crect x='4' y='23' width='24' height='1.2' fill='%2345e0cf'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the saved sky (day/night) before first paint so the page never flashes.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('sky'); } catch (e) {}
+      if (t !== 'day' && t !== 'night') {
+        t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night';
+      }
+      document.documentElement.setAttribute('data-sky', t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__bar">
+      <a class="mark" href="#top" aria-label="Back to top">RJ<span>.</span></a>
+      <nav class="index" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="sky" type="button" aria-label="Switch between day and night colours">
+        <span class="sky__day">Day</span><span class="sky__slash">/</span><span class="sky__night">Night</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Intro -->
+    <section class="intro wrap">
+      <p class="eyebrow">Civil engineering student &middot; Kingston, Ontario</p>
+      <h1 class="name">
+        <span class="name__first">Rayyaan</span>
+        <span class="name__last">Jaulim</span>
+      </h1>
+      <div class="intro__grid">
+        <p class="lede">
+          I'm finishing a civil engineering degree at Queen's University. My design work
+          covers structures, roads and coastlines, and I use code to take the slow,
+          repetitive parts out of engineering and office work.
+        </p>
+        <dl class="now">
+          <div><dt>Now</dt><dd>Webmaster, Engineering Society of Queen's University</dd></div>
+          <div><dt>Before</dt><dd>Claims Initiatives Specialist, Royal Bank of Canada</dd></div>
+          <div><dt>Graduating</dt><dd>April 2027, BASc Civil Engineering</dd></div>
+        </dl>
+      </div>
+      <div class="horizon" aria-hidden="true">
+        <div class="sun"></div>
+        <svg class="reflection" viewBox="0 0 180 34" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="water" x1="0" x2="1">
+              <stop offset="0" stop-color="var(--sun-b)"/>
+              <stop offset="1" stop-color="var(--sun-c)"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#water)">
+            <rect x="24" y="5" width="132" height="2" opacity=".8"/>
+            <rect x="44" y="13" width="92" height="1.6" opacity=".55"/>
+            <rect x="62" y="21" width="56" height="1.4" opacity=".35"/>
+            <rect x="78" y="28" width="24" height="1.2" opacity=".2"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="block wrap">
+      <h2 class="block__head">Work</h2>
+      <ol class="timeline">
+        <li class="entry">
+          <p class="entry__when">Aug 2025 – Present</p>
+          <div class="entry__body">
+            <h3>Webmaster <span class="at">at</span> <span class="org">Engineering Society of Queen's University</span></h3>
+            <p class="entry__meta">Kingston, ON</p>
+            <ul class="entry__points">
+              <li>Maintain the Society's website, debugging pages and keeping event and executive content current.</li>
+              <li>Built a Python pipeline that turns Google Sheets event data into calendar pages.</li>
+              <li>Manage the Society's email accounts, sit on hiring panels for executive positions and train incoming executives.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="entry__when">May – Aug 2025</p>
+          <div class="entry__body">
+            <h3>Claims Initiatives Specialist <span class="at">at</span> <span class="org">Royal Bank of Canada</span></h3>
+            <p class="entry__meta">Toronto, ON</p>
+            <ul class="entry__points">
+              <li>Automated a weekly disability and health claims report in Python (pandas, openpyxl) and VBA, filtering three 50-column Tableau exports for managers tracking caseloads. Saved 1.5 hours a week.</li>
+              <li>Redacted personal health information from about 20 claim documents a week in FINEOS and Case360.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="entry__when">Jun 2023 – Dec 2024</p>
+          <div class="entry__body">
+            <h3>Crew Supervisor <span class="at">at</span> <span class="org">Frontenac Painting (StudentWorks)</span></h3>
+            <p class="entry__meta">Kingston, ON</p>
+            <ul class="entry__points">
+              <li>Supervised a 9-person crew through 25 residential painting and renovation jobs worth about $80,000 in total.</li>
+              <li>Assessed client properties, wrote quotes and estimated material quantities for each job.</li>
+              <li>Managed crew scheduling and job budgets, ran daily site safety checks and supported marketing.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="entry__when">Jun – Aug 2022</p>
+          <div class="entry__body">
+            <h3>Civil Engineering Intern <span class="at">at</span> <span class="org">Alteo Ltd</span></h3>
+            <p class="entry__meta">Anahita, Mauritius</p>
+            <ul class="entry__points">
+              <li>Inspected villa construction and renovation work for the site engineer and checked it against drawings.</li>
+              <li>Prepared quantity takeoffs, coordinated with subcontractors and drafted room layouts in AutoCAD.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="block wrap">
+      <h2 class="block__head">Education</h2>
+      <ol class="timeline">
+        <li class="entry">
+          <p class="entry__when">Aug 2022 – Apr 2027</p>
+          <div class="entry__body">
+            <h3>Bachelor of Applied Science, Civil Engineering</h3>
+            <p class="entry__meta"><span class="org">Queen's University</span> &middot; Kingston, ON</p>
+            <p class="entry__note">Social Director of the French Club at Queen's (2026), planning events for members at every level of French and running the club's social media.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Projects + skills -->
+    <section id="projects" class="block wrap">
+      <h2 class="block__head">Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <p class="project__year">2026 &middot; Capstone</p>
+          <h3>Transfer beam assessment and reinforcement</h3>
+          <p>Assessed cracked concrete transfer beams under a 3-storey building for an industry client, in a team of four. Load calculations to OBC 2024 and resistance to CSA A23.3 showed moment demands of 3.5 to 18 times capacity. We recommended supplementary steel framing that keeps the garage usable.</p>
+          <p class="project__tags">Python / CSA A23.3 / OBC 2024</p>
+        </article>
+        <article class="project">
+          <p class="project__year">2026</p>
+          <h3>Coastal wave analysis and breakwater design</h3>
+          <p>Built a SWASH wave model of the Queen's wave basin, validated against lab gauge data (RMSE 0.061 m). Designed a 74 m rubble-mound breakwater for Kingston using SWAN and the Hudson equation, estimated at $1.5M.</p>
+          <p class="project__tags">SWASH / SWAN / MATLAB</p>
+        </article>
+        <article class="project">
+          <p class="project__year">2026</p>
+          <h3>Veterans Memorial Parkway improvement</h3>
+          <p>Developed Municipal Class EA alternatives for widening a Brantford arterial to four lanes with cycling facilities. Ranked 13 roadway and bridge alternatives in a weighted matrix and recommended a raised median and cycle track.</p>
+          <p class="project__tags">Municipal Class EA / Weighted evaluation</p>
+        </article>
+        <article class="project">
+          <p class="project__year">2025</p>
+          <h3>West Gate Village servicing design</h3>
+          <p>Led sanitary, storm and watermain servicing design for a 37-dwelling subdivision to City of Kingston standards.</p>
+          <p class="project__tags">SAP2000 / Fusion 360 / Excel</p>
+        </article>
+      </div>
+
+      <h2 class="block__head block__head--sub">Skills</h2>
+      <dl class="skills">
+        <div><dt>Programming</dt><dd>Python, MATLAB, VBA, SQL, C++</dd></div>
+        <div><dt>Software</dt><dd>SAP2000, AutoCAD, Fusion 360, SWASH, SWAN, Tableau, Microsoft Office</dd></div>
+        <div><dt>Languages</dt><dd>English and French (fluent)</dd></div>
+      </dl>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact wrap">
+      <h2 class="block__head">Contact</h2>
+      <p class="contact__line">The quickest way to reach me is email.</p>
+      <a class="contact__mail" href="mailto:rayyaan.jaulim@outlook.com">rayyaan.jaulim@outlook.com</a>
+      <ul class="contact__links">
+        <li><a href="https://www.linkedin.com/in/rayyaan-jaulim" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p class="foot__sig" aria-hidden="true">Rayyaan</p>
+    <p class="foot__meta">&copy; 2026 Rayyaan Jaulim &middot; Kingston, Ontario</p>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+/* ------------------------------------------------------------------
+   Rayyaan Jaulim, personal site.
+   Mood: a coastal city after sunset. Dark indigo ground, warm cream
+   text, and neon (pink, teal) kept to small accents: organisations,
+   dates on hover, the horizon and one signature in the footer.
+   "Day" is the same coast at noon: sand, ink, deeper accents.
+------------------------------------------------------------------- */
+:root {
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-script: "Yellowtail", cursive;
+
+  --measure: 64rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --label: 11rem;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+:root,
+[data-sky="night"] {
+  --bg: #110e1b;
+  --ink: #efe6da;
+  --muted: #9b92a9;
+  --line: #2b2539;
+  --pink: #ff5aa0;
+  --teal: #45e0cf;
+  --sun-a: #ffc06b;
+  --sun-b: #ff5aa0;
+  --sun-c: #7b3cf0;
+  --glow: 0 0 .35em rgba(255, 90, 160, .55), 0 0 1.4em rgba(255, 90, 160, .25);
+  color-scheme: dark;
+}
+
+[data-sky="day"] {
+  --bg: #f5eee3;
+  --ink: #1d1926;
+  --muted: #655e6e;
+  --line: #ddd1bf;
+  --pink: #c4195f;
+  --teal: #0a7770;
+  --sun-a: #ffb05c;
+  --sun-b: #f0508f;
+  --sun-c: #9b5cf0;
+  --glow: none;
+  color-scheme: light;
+}
+
+/* ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: background-color .4s var(--ease), color .4s var(--ease);
+}
+::selection { background: var(--pink); color: var(--bg); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--measure) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute; left: -999px; top: .5rem;
+  background: var(--ink); color: var(--bg); padding: .5rem .75rem;
+}
+.skip:focus { left: .5rem; z-index: 10; }
+
+/* ---------- Masthead ---------- */
+.masthead {
+  position: sticky; top: 0; z-index: 5;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.masthead__bar { display: flex; align-items: center; gap: 2.25rem; height: 3.5rem; }
+.mark {
+  font-weight: 800; font-size: 1.1rem; text-decoration: none; letter-spacing: .02em;
+  font-variation-settings: "wdth" 125;
+}
+.mark span { color: var(--pink); }
+.index { display: flex; gap: 1.75rem; margin-right: auto; }
+.index a {
+  text-decoration: none; font-size: .92rem; color: var(--muted);
+  padding-block: .75rem;
+  transition: color .2s;
+}
+.index a:hover, .index a[aria-current="true"] { color: var(--ink); }
+.index a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--pink); }
+
+.sky {
+  background: none; border: 0; cursor: pointer;
+  padding: .75rem 0; min-height: 44px;
+  font: 400 .88rem var(--font-display);
+  color: var(--muted);
+}
+.sky__slash { margin-inline: .35rem; opacity: .5; }
+[data-sky="day"] .sky__day,
+[data-sky="night"] .sky__night { color: var(--ink); }
+.sky:hover { color: var(--ink); }
+
+/* ---------- Intro ---------- */
+.intro { padding-top: clamp(3.5rem, 11vh, 7.5rem); }
+.eyebrow { margin: 0 0 1.4rem; color: var(--teal); font-size: 1rem; }
+.name {
+  margin: 0;
+  font-weight: 800;
+  line-height: .88;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  font-size: clamp(3.1rem, 11vw, 8.5rem);
+}
+.name span { display: block; }
+.name__first { font-variation-settings: "wdth" 125; }
+.name__last {
+  font-variation-settings: "wdth" 62;
+  font-weight: 300;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  padding-left: .05em;
+}
+
+.intro__grid {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem;
+  margin-top: 3rem;
+}
+.lede { margin: 0; font-size: 1.25rem; line-height: 1.5; max-width: 36ch; }
+.now { margin: 0; font-size: .95rem; align-self: end; }
+.now div {
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .75rem;
+  padding: .6rem 0; border-top: 1px solid var(--line);
+}
+.now div:last-child { border-bottom: 1px solid var(--line); }
+.now dt { color: var(--muted); }
+.now dd { margin: 0; }
+
+/* The horizon: a half sun sliced by widening gaps, and its reflection on the water. */
+.horizon {
+  position: relative;
+  /* leave room for the sun (half its width tall) plus breathing space */
+  margin-top: calc(clamp(110px, 16vw, 180px) / 2 + clamp(2.5rem, 6vh, 4rem));
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), var(--pink) 72%, var(--line));
+}
+.sun, .reflection {
+  position: absolute; right: 8%;
+  width: clamp(110px, 16vw, 180px);
+}
+.sun {
+  bottom: 0;
+  aspect-ratio: 2 / 1;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, var(--sun-a), var(--sun-b) 60%, var(--sun-c));
+  -webkit-mask: linear-gradient(180deg,
+      #000 0 48%, transparent 48% 54%,
+      #000 54% 64%, transparent 64% 71%,
+      #000 71% 79%, transparent 79% 87%,
+      #000 87% 93%, transparent 93% 100%);
+          mask: linear-gradient(180deg,
+      #000 0 48%, transparent 48% 54%,
+      #000 54% 64%, transparent 64% 71%,
+      #000 71% 79%, transparent 79% 87%,
+      #000 87% 93%, transparent 93% 100%);
+  transform-origin: bottom;
+  animation: rise 1.6s var(--ease) both .2s;
+}
+.reflection {
+  top: 1px; height: 34px;
+  animation: settle 1.6s var(--ease) both .5s;
+}
+@keyframes rise { from { transform: translateY(45%) scaleY(.4); opacity: 0; } }
+@keyframes settle { from { opacity: 0; transform: scaleX(.4); } }
+
+/* ---------- Sections ---------- */
+.block { padding-top: clamp(4.5rem, 12vh, 7.5rem); }
+.block__head {
+  margin: 0 0 2rem;
+  font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.05; letter-spacing: .01em;
+  font-variation-settings: "wdth" 125;
+}
+.block__head--sub { margin-top: 4rem; font-size: clamp(1.2rem, 2.4vw, 1.6rem); }
+
+/* ---------- Timeline (work + education) ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.entry {
+  display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 2rem;
+  padding: 1.75rem 0; border-top: 1px solid var(--line);
+  position: relative;
+}
+.entry:last-child { border-bottom: 1px solid var(--line); }
+.entry::before {
+  content: ""; position: absolute; left: 0; top: -1px;
+  width: 0; height: 1px; background: var(--teal);
+  transition: width .5s var(--ease);
+}
+.entry:hover::before { width: var(--label); }
+.entry__when {
+  margin: .3rem 0 0;
+  font: 400 .82rem var(--font-mono); color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+  transition: color .2s;
+}
+.entry:hover .entry__when { color: var(--teal); }
+.entry h3 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.entry .at { font-weight: 300; color: var(--muted); }
+.org { color: var(--pink); }
+.entry__meta { margin: .25rem 0 0; color: var(--muted); font-size: .92rem; }
+.entry__points { margin: .9rem 0 0; padding-left: 1.1rem; max-width: 62ch; }
+.entry__points li { margin: .35rem 0; }
+.entry__points li::marker { content: "– "; color: var(--muted); }
+.entry__note { margin: .8rem 0 0; max-width: 62ch; }
+
+/* ---------- Projects ---------- */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3.5rem; }
+.project { padding: 1.6rem 0 2rem; border-top: 1px solid var(--line); }
+.project__year { margin: 0; font: 400 .8rem var(--font-mono); color: var(--muted); }
+.project h3 { margin: .4rem 0 .6rem; font-size: 1.22rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.project p { margin: 0; max-width: 50ch; }
+.project .project__tags { margin-top: .9rem; font: 400 .78rem var(--font-mono); color: var(--teal); }
+
+.skills { margin: 0; }
+.skills div {
+  display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 2rem;
+  padding: .85rem 0; border-top: 1px solid var(--line);
+}
+.skills div:last-child { border-bottom: 1px solid var(--line); }
+.skills dt { color: var(--muted); }
+.skills dd { margin: 0; }
+
+/* ---------- Contact ---------- */
+.contact { padding-top: clamp(5rem, 14vh, 9rem); }
+.contact__line { margin: 0 0 .6rem; color: var(--muted); }
+.contact__mail {
+  display: inline-block; max-width: 100%;
+  font-weight: 700; text-decoration: none;
+  font-size: clamp(1.2rem, 4.6vw, 3.25rem); letter-spacing: -.01em;
+  font-variation-settings: "wdth" 108;
+  padding-bottom: .12em;
+  background: linear-gradient(90deg, var(--sun-a), var(--sun-b), var(--sun-c)) 0 100% / 100% 3px no-repeat;
+  overflow-wrap: anywhere;
+  transition: color .25s, text-shadow .25s;
+}
+.contact__mail:hover { color: var(--pink); text-shadow: var(--glow); }
+.contact__links { list-style: none; padding: 0; margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+.contact__links a { text-decoration: none; color: var(--muted); padding-block: .6rem; display: inline-block; }
+.contact__links a::after { content: " ↗"; color: var(--teal); }
+.contact__links a:hover { color: var(--ink); }
+
+/* ---------- Footer ---------- */
+.foot {
+  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;
+  padding-top: 6rem; padding-bottom: 2.5rem;
+}
+.foot__sig {
+  margin: 0; font: 400 2.4rem/1.2 var(--font-script);
+  color: var(--pink); text-shadow: var(--glow);
+  transform: rotate(-4deg); transform-origin: left bottom;
+}
+.foot__meta { margin: 0; font-size: .85rem; color: var(--muted); }
+
+/* ---------- Reveal on scroll (only when JS runs) ---------- */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 760px) {
+  .index { display: none; }
+  .masthead__bar { justify-content: space-between; }
+  .intro__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .lede { font-size: 1.15rem; }
+  .entry, .skills div { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .entry:hover::before { width: 5rem; }
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .sun, .reflection { right: 4%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+@media print {
+  .masthead, .horizon, .foot__sig { display: none; }
+  body { background: #fff; color: #000; }
+  .org, .eyebrow { color: #000; }
+  .name__last { color: #000; -webkit-text-stroke: 0; }
+  .js .reveal { opacity: 1; transform: none; }
+}
