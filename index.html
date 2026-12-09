@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rayyaan Jaulim · Civil Engineering</title>
-  <meta name="description" content="Rayyaan Jaulim, civil engineering student at Queen's University. Experience, education and design projects in structures, transportation and coastal engineering.">
+  <meta name="description" content="Rayyaan Jaulim, final-year civil engineering student at Queen's University, from Mauritius. Looking for an Engineer in Training position from 2027.">
   <link rel="canonical" href="https://rayyaan3004.github.io/">
   <meta property="og:url" content="https://rayyaan3004.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rayyaan Jaulim · Civil Engineering">
-  <meta property="og:description" content="Civil engineering student at Queen's University. Structures, transportation, coastal design, and code that takes the tedium out of engineering work.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23110e1b'/%3E%3Cpath d='M6 22a10 10 0 0 1 20 0z' fill='%23ff5aa0'/%3E%3Crect x='6' y='17' width='20' height='1.6' fill='%23110e1b'/%3E%3Crect x='6' y='19.6' width='20' height='1.2' fill='%23110e1b'/%3E%3Crect x='4' y='23' width='24' height='1.2' fill='%2345e0cf'/%3E%3C/svg%3E">
+  <meta property="og:description" content="I design the things that hold buildings up, carry traffic, calm the waves and move water under new streets.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23110e1b'/%3E%3Ccircle cx='11' cy='10' r='4' fill='%23f6ecd9'/%3E%3Cpath d='M4 20h24M7 24h18' stroke='%2345e0cf' stroke-width='1.6'/%3E%3Cpath d='M18 17h9v-6h-9z' fill='%23ff5aa0'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=Yellowtail&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     // Apply the saved sky (day/night) before first paint so the page never flashes.
@@ -35,165 +35,236 @@
       <a class="mark" href="#top" aria-label="Back to top">RJ<span>.</span></a>
       <nav class="index" aria-label="Sections">
         <a href="#work">Work</a>
-        <a href="#education">Education</a>
-        <a href="#projects">Projects</a>
+        <a href="#path">Path</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="sky" type="button" aria-label="Switch between day and night colours">
+      <button class="sky" type="button" aria-label="Switch between day and night">
         <span class="sky__day">Day</span><span class="sky__slash">/</span><span class="sky__night">Night</span>
       </button>
     </div>
   </header>
 
   <main id="top">
-    <!-- Intro -->
-    <section class="intro wrap">
-      <p class="eyebrow">Civil engineering student &middot; Kingston, Ontario</p>
-      <h1 class="name">
-        <span class="name__first">Rayyaan</span>
-        <span class="name__last">Jaulim</span>
-      </h1>
-      <div class="intro__grid">
-        <p class="lede">
-          I'm finishing a civil engineering degree at Queen's University. My design work
-          covers structures, roads and coastlines, and I use code to take the slow,
-          repetitive parts out of engineering and office work.
-        </p>
-        <dl class="now">
-          <div><dt>Now</dt><dd>Webmaster, Engineering Society of Queen's University</dd></div>
-          <div><dt>Before</dt><dd>Claims Initiatives Specialist, Royal Bank of Canada</dd></div>
-          <div><dt>Graduating</dt><dd>April 2027, BASc Civil Engineering</dd></div>
-        </dl>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Civil engineering &middot; Queen's University &middot; Class of 2027</p>
+        <h1 class="name">
+          <span class="name__first">Rayyaan</span>
+          <span class="name__last">Jaulim</span>
+        </h1>
+        <div class="hero__row">
+          <p class="rotator">
+            <span class="rotator__lead">I design the things that</span>
+            <span class="rotator__slot" aria-hidden="true"><span class="rotator__word">hold buildings up.</span></span>
+            <span class="sr-only">hold buildings up, carry traffic, calm the waves and move water under new streets.</span>
+          </p>
+          <p class="lede">
+            I'm from Mauritius and in my final year at Queen's University in Kingston.
+            What pulled me into civil engineering is seeing a project come to fruition,
+            from lines on a drawing to something people use every day.
+          </p>
+        </div>
       </div>
-      <div class="horizon" aria-hidden="true">
-        <div class="sun"></div>
-        <svg class="reflection" viewBox="0 0 180 34" preserveAspectRatio="none">
+
+      <div class="scene" aria-hidden="true">
+        <canvas class="scene__canvas"></canvas>
+
+        <svg class="palm" viewBox="-60 0 240 300">
           <defs>
-            <linearGradient id="water" x1="0" x2="1">
-              <stop offset="0" stop-color="var(--sun-b)"/>
-              <stop offset="1" stop-color="var(--sun-c)"/>
-            </linearGradient>
+            <path id="frond" d="M0 0 C22 -16 58 -20 96 4 C74 -4 40 -2 0 5 Z"/>
           </defs>
-          <g fill="url(#water)">
-            <rect x="24" y="5" width="132" height="2" opacity=".8"/>
-            <rect x="44" y="13" width="92" height="1.6" opacity=".55"/>
-            <rect x="62" y="21" width="56" height="1.4" opacity=".35"/>
-            <rect x="78" y="28" width="24" height="1.2" opacity=".2"/>
+          <path class="p-trunk" d="M70 300 C66 230 58 160 52 84 L60 84 C68 160 80 230 86 300 Z"/>
+          <g transform="translate(56 82)">
+            <g class="p-crown">
+              <animateTransform attributeName="transform" type="rotate" values="-2 0 0; 2.5 0 0; -2 0 0" dur="7s" repeatCount="indefinite"/>
+              <use href="#frond" transform="rotate(-28)"/>
+              <use href="#frond" transform="rotate(4)"/>
+              <use href="#frond" transform="rotate(32) scale(.9)"/>
+              <use href="#frond" transform="rotate(-62) scale(.85)"/>
+              <use href="#frond" transform="scale(-1 1) rotate(-28)"/>
+              <use href="#frond" transform="scale(-1 1) rotate(4)"/>
+              <use href="#frond" transform="scale(-1 1) rotate(32) scale(.9)"/>
+              <use href="#frond" transform="scale(-1 1) rotate(-62) scale(.85)"/>
+              <circle cx="-3" cy="6" r="4.5"/><circle cx="5" cy="7" r="4.5"/><circle cx="1" cy="11" r="4.5"/>
+            </g>
           </g>
         </svg>
+
+        <svg class="tower" viewBox="0 0 200 172">
+          <path class="t-ramp" d="M14 170 L70 104 L78 104 L22 170 Z"/>
+          <path class="t-line" d="M10 152 L66 88 M24 136 V158 M38 120 V142 M52 104 V125"/>
+          <rect class="t-leg" x="66" y="104" width="6" height="66"/>
+          <rect class="t-leg" x="112" y="104" width="5" height="66"/>
+          <rect class="t-leg" x="160" y="104" width="6" height="66"/>
+          <path class="t-brace" d="M72 110 L112 160 M112 110 L72 160 M117 110 L160 160 M160 110 L117 160"/>
+          <rect class="t-deck" x="58" y="98" width="116" height="7" rx="1"/>
+          <path class="t-line" d="M60 98 V82 H74 M158 82 H172 V98"/>
+          <path class="t-body" d="M74 98 V58 Q74 46 86 46 H146 Q158 46 158 58 V98 Z"/>
+          <rect class="t-window" x="88" y="56" width="56" height="20" rx="2"/>
+          <path class="t-mullion" d="M106.6 56 V76 M125.3 56 V76"/>
+          <rect class="t-stripe" x="74" y="84" width="84" height="5"/>
+          <rect class="t-stripe2" x="74" y="91" width="84" height="2.5"/>
+          <path class="t-roof" d="M66 46 L166 46 L156 34 L76 34 Z"/>
+          <rect class="t-roof" x="100" y="26" width="32" height="8"/>
+          <path class="t-pole" d="M116 26 V4"/>
+          <path class="t-flag" d="M116 5 Q126 2 134 6 Q142 10 150 7 L150 17 Q142 20 134 16 Q126 12 116 15 Z">
+            <animate attributeName="d" dur="1.8s" repeatCount="indefinite"
+              values="M116 5 Q126 2 134 6 Q142 10 150 7 L150 17 Q142 20 134 16 Q126 12 116 15 Z;
+                      M116 5 Q126 9 134 6 Q142 2 150 5 L150 15 Q142 12 134 16 Q126 20 116 15 Z;
+                      M116 5 Q126 2 134 6 Q142 10 150 7 L150 17 Q142 20 134 16 Q126 12 116 15 Z"/>
+          </path>
+        </svg>
+
+        <p class="scene__hint"><span class="hint-hover">Move across the water</span><span class="hint-touch">Tap the water</span></p>
       </div>
     </section>
 
-    <!-- Work -->
+    <!-- Selected work -->
     <section id="work" class="block wrap">
-      <h2 class="block__head">Work</h2>
-      <ol class="timeline">
-        <li class="entry">
-          <p class="entry__when">Aug 2025 – Present</p>
-          <div class="entry__body">
-            <h3>Webmaster <span class="at">at</span> <span class="org">Engineering Society of Queen's University</span></h3>
-            <p class="entry__meta">Kingston, ON</p>
-            <ul class="entry__points">
-              <li>Maintain the Society's website, debugging pages and keeping event and executive content current.</li>
-              <li>Built a Python pipeline that turns Google Sheets event data into calendar pages.</li>
-              <li>Manage the Society's email accounts, sit on hiring panels for executive positions and train incoming executives.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="entry">
-          <p class="entry__when">May – Aug 2025</p>
-          <div class="entry__body">
-            <h3>Claims Initiatives Specialist <span class="at">at</span> <span class="org">Royal Bank of Canada</span></h3>
-            <p class="entry__meta">Toronto, ON</p>
-            <ul class="entry__points">
-              <li>Automated a weekly disability and health claims report in Python (pandas, openpyxl) and VBA, filtering three 50-column Tableau exports for managers tracking caseloads. Saved 1.5 hours a week.</li>
-              <li>Redacted personal health information from about 20 claim documents a week in FINEOS and Case360.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="entry">
-          <p class="entry__when">Jun 2023 – Dec 2024</p>
-          <div class="entry__body">
-            <h3>Crew Supervisor <span class="at">at</span> <span class="org">Frontenac Painting (StudentWorks)</span></h3>
-            <p class="entry__meta">Kingston, ON</p>
-            <ul class="entry__points">
-              <li>Supervised a 9-person crew through 25 residential painting and renovation jobs worth about $80,000 in total.</li>
-              <li>Assessed client properties, wrote quotes and estimated material quantities for each job.</li>
-              <li>Managed crew scheduling and job budgets, ran daily site safety checks and supported marketing.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="entry">
-          <p class="entry__when">Jun – Aug 2022</p>
-          <div class="entry__body">
-            <h3>Civil Engineering Intern <span class="at">at</span> <span class="org">Alteo Ltd</span></h3>
-            <p class="entry__meta">Anahita, Mauritius</p>
-            <ul class="entry__points">
-              <li>Inspected villa construction and renovation work for the site engineer and checked it against drawings.</li>
-              <li>Prepared quantity takeoffs, coordinated with subcontractors and drafted room layouts in AutoCAD.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </section>
+      <h2 class="block__head">Selected work</h2>
+      <div class="works">
+        <article class="work">
+          <p class="work__figure"><span class="count" data-to="18" data-decimals="0">18</span><span class="work__unit">&times;</span></p>
+          <p class="work__label">over capacity, in the worst case</p>
+          <h3>Saving a garage from its own beams</h3>
+          <p>For our capstone, an industry client brought us cracked concrete transfer beams under a three-storey building. Once our team of four had worked out the loads and what the beams could actually resist, demand came out at 3.5 to 18 times their capacity. Rather than close the garage underneath, we recommended supplementary steel framing that takes the load and keeps it in use.</p>
+          <details>
+            <summary>Details</summary>
+            <p>Capstone, 2026 &middot; Team of four &middot; Loads to OBC 2024, resistance to CSA A23.3, load cases run in Python.</p>
+          </details>
+        </article>
 
-    <!-- Education -->
-    <section id="education" class="block wrap">
-      <h2 class="block__head">Education</h2>
-      <ol class="timeline">
-        <li class="entry">
-          <p class="entry__when">Aug 2022 – Apr 2027</p>
-          <div class="entry__body">
-            <h3>Bachelor of Applied Science, Civil Engineering</h3>
-            <p class="entry__meta"><span class="org">Queen's University</span> &middot; Kingston, ON</p>
-            <p class="entry__note">Social Director of the French Club at Queen's (2026), planning events for members at every level of French and running the club's social media.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
+        <article class="work">
+          <p class="work__figure"><span class="count" data-to="0.061" data-decimals="3">0.061</span><span class="work__unit"> m</span></p>
+          <p class="work__label">model error against the lab's wave gauges</p>
+          <h3>From a wave basin to a breakwater</h3>
+          <p>I rebuilt the Queen's wave basin as a numerical model and tuned it until it matched the lab gauges to within about six centimetres. Then I took the work outside, sizing a 74&nbsp;m rubble-mound breakwater for Kingston at an estimated $1.5M.</p>
+          <details>
+            <summary>Details</summary>
+            <p>2026 &middot; SWASH for the basin model, SWAN for the site, the Hudson equation for the armour stone, MATLAB for the analysis.</p>
+          </details>
+        </article>
 
-    <!-- Projects + skills -->
-    <section id="projects" class="block wrap">
-      <h2 class="block__head">Projects</h2>
-      <div class="projects">
-        <article class="project">
-          <p class="project__year">2026 &middot; Capstone</p>
-          <h3>Transfer beam assessment and reinforcement</h3>
-          <p>Assessed cracked concrete transfer beams under a 3-storey building for an industry client, in a team of four. Load calculations to OBC 2024 and resistance to CSA A23.3 showed moment demands of 3.5 to 18 times capacity. We recommended supplementary steel framing that keeps the garage usable.</p>
-          <p class="project__tags">Python / CSA A23.3 / OBC 2024</p>
+        <article class="work">
+          <p class="work__figure"><span class="count" data-to="13" data-decimals="0">13</span></p>
+          <p class="work__label">road and bridge options, scored</p>
+          <h3>Thirteen ways to widen one road</h3>
+          <p>Veterans Memorial Parkway in Brantford needed four lanes and room for cyclists. Working through a Municipal Class EA, I put 13 roadway and bridge alternatives through a weighted matrix. The one that came out on top was a raised median with a cycle track.</p>
+          <details>
+            <summary>Details</summary>
+            <p>2026 &middot; Municipal Class Environmental Assessment &middot; Weighted evaluation of design alternatives.</p>
+          </details>
         </article>
-        <article class="project">
-          <p class="project__year">2026</p>
-          <h3>Coastal wave analysis and breakwater design</h3>
-          <p>Built a SWASH wave model of the Queen's wave basin, validated against lab gauge data (RMSE 0.061 m). Designed a 74 m rubble-mound breakwater for Kingston using SWAN and the Hudson equation, estimated at $1.5M.</p>
-          <p class="project__tags">SWASH / SWAN / MATLAB</p>
-        </article>
-        <article class="project">
-          <p class="project__year">2026</p>
-          <h3>Veterans Memorial Parkway improvement</h3>
-          <p>Developed Municipal Class EA alternatives for widening a Brantford arterial to four lanes with cycling facilities. Ranked 13 roadway and bridge alternatives in a weighted matrix and recommended a raised median and cycle track.</p>
-          <p class="project__tags">Municipal Class EA / Weighted evaluation</p>
-        </article>
-        <article class="project">
-          <p class="project__year">2025</p>
-          <h3>West Gate Village servicing design</h3>
-          <p>Led sanitary, storm and watermain servicing design for a 37-dwelling subdivision to City of Kingston standards.</p>
-          <p class="project__tags">SAP2000 / Fusion 360 / Excel</p>
+
+        <article class="work">
+          <p class="work__figure"><span class="count" data-to="37" data-decimals="0">37</span></p>
+          <p class="work__label">homes in the subdivision</p>
+          <h3>Everything under a new street</h3>
+          <p>A new subdivision needs three networks before anyone moves in: sanitary, storm and drinking water. I led that servicing design for West Gate Village, a 37-home subdivision, working to City of Kingston standards.</p>
+          <details>
+            <summary>Details</summary>
+            <p>2025 &middot; Sanitary, storm and watermain design &middot; SAP2000, Fusion 360 and Excel.</p>
+          </details>
         </article>
       </div>
+    </section>
 
-      <h2 class="block__head block__head--sub">Skills</h2>
-      <dl class="skills">
-        <div><dt>Programming</dt><dd>Python, MATLAB, VBA, SQL, C++</dd></div>
-        <div><dt>Software</dt><dd>SAP2000, AutoCAD, Fusion 360, SWASH, SWAN, Tableau, Microsoft Office</dd></div>
-        <div><dt>Languages</dt><dd>English and French (fluent)</dd></div>
-      </dl>
+    <!-- Tools ticker -->
+    <div class="ticker" role="region" aria-label="Tools and languages">
+      <div class="ticker__track">
+        <ul class="ticker__list">
+          <li>Python</li><li>MATLAB</li><li>SAP2000</li><li>AutoCAD</li><li>Fusion 360</li><li>SWASH</li><li>SWAN</li><li>Tableau</li><li>VBA</li><li>SQL</li><li>C++</li><li>English</li><li lang="fr">Français</li>
+        </ul>
+        <ul class="ticker__list" aria-hidden="true">
+          <li>Python</li><li>MATLAB</li><li>SAP2000</li><li>AutoCAD</li><li>Fusion 360</li><li>SWASH</li><li>SWAN</li><li>Tableau</li><li>VBA</li><li>SQL</li><li>C++</li><li>English</li><li lang="fr">Français</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Path -->
+    <section id="path" class="block wrap">
+      <h2 class="block__head">How I got here</h2>
+      <div class="route">
+        <div class="route__progress" aria-hidden="true"></div>
+        <ol class="route__list">
+        <li class="stop">
+          <p class="stop__when">Summer 2022 &middot; Anahita, Mauritius</p>
+          <div class="stop__body">
+            <h3>Civil engineering intern <span class="at">at</span> <span class="org">Alteo</span></h3>
+            <p>Back home for my first site job: checking villa construction against the drawings, measuring quantities and drafting layouts in AutoCAD.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <p class="stop__when">2023 – 2024 &middot; Kingston</p>
+          <div class="stop__body">
+            <h3>Crew supervisor <span class="at">at</span> <span class="org">StudentWorks</span></h3>
+            <p>Ran a nine-person painting crew through 25 homes and about $80,000 of work. I quoted the jobs, set the budgets and schedules, and started every day with a safety check.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <p class="stop__when">Summer 2025 &middot; Toronto</p>
+          <div class="stop__body">
+            <h3>Claims initiatives <span class="at">at</span> <span class="org">Royal Bank of Canada</span></h3>
+            <p>A summer inside a big bank's claims team, where I wrote a Python and VBA script that saved managers an hour and a half of spreadsheet filtering every week.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <p class="stop__when">2025 – now &middot; Kingston</p>
+          <div class="stop__body">
+            <h3>Webmaster <span class="at">at</span> <span class="org">Engineering Society of Queen's</span></h3>
+            <p>I look after the Society's website, built a pipeline that turns a Google Sheet into event pages, and help hire and train the next executive team.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <p class="stop__when">2026 &middot; Kingston</p>
+          <div class="stop__body">
+            <h3>Social director <span class="at">at</span> <span class="org">French Club at Queen's</span></h3>
+            <p>Planning events for members at every level of French, and running the club's social media.</p>
+          </div>
+        </li>
+        <li class="stop stop--next">
+          <p class="stop__when">April 2027</p>
+          <div class="stop__body">
+            <h3>Graduating <span class="at">from</span> <span class="org">Queen's University</span></h3>
+            <p>Bachelor of Applied Science in Civil Engineering, then on to my first role as an Engineer in Training.</p>
+          </div>
+        </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Off the clock -->
+    <section class="offclock block wrap" aria-labelledby="offclock-title">
+      <div class="offclock__text">
+        <h2 id="offclock-title" class="block__head block__head--sub">Off the clock</h2>
+        <p>Away from the drawings I play a lot of soccer, and I go for runs whenever I can fit one in.</p>
+      </div>
+      <div class="pitch" aria-hidden="true">
+        <button class="pitch__ball" type="button" tabindex="-1" title="Kick it">
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="18.5"/>
+            <path d="M20 13 L26.7 17.9 L24.1 25.7 L15.9 25.7 L13.3 17.9 Z"/>
+            <path d="M20 13 V3 M26.7 17.9 L36 14.5 M24.1 25.7 L30 34 M15.9 25.7 L10 34 M13.3 17.9 L4 14.5"/>
+          </svg>
+        </button>
+      </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="contact wrap">
-      <h2 class="block__head">Contact</h2>
-      <p class="contact__line">The quickest way to reach me is email.</p>
+    <section id="contact" class="contact block wrap">
+      <h2 class="block__head">Next stop</h2>
+      <p class="contact__lead">After I graduate in April 2027, I'm looking for an Engineer in Training position in</p>
+      <div class="board" aria-hidden="true"></div>
+      <div class="cities" role="group" aria-label="Cities I'm looking at">
+        <button type="button" class="city" data-city="Montreal">Montreal</button>
+        <button type="button" class="city" data-city="Toronto">Toronto</button>
+        <button type="button" class="city" data-city="Ottawa">Ottawa</button>
+        <button type="button" class="city" data-city="Vancouver">Vancouver</button>
+        <button type="button" class="city" data-city="Calgary">Calgary</button>
+      </div>
+
+      <p class="contact__line">If you're hiring, or just want to talk shop, say hello (or bonjour).</p>
       <a class="contact__mail" href="mailto:rayyaan.jaulim@outlook.com">rayyaan.jaulim@outlook.com</a>
       <ul class="contact__links">
         <li><a href="https://www.linkedin.com/in/rayyaan-jaulim" rel="noopener">LinkedIn</a></li>
@@ -202,10 +273,11 @@
   </main>
 
   <footer class="foot wrap">
-    <p class="foot__sig" aria-hidden="true">Rayyaan</p>
-    <p class="foot__meta">&copy; 2026 Rayyaan Jaulim &middot; Kingston, Ontario</p>
+    <p>&copy; 2026 Rayyaan Jaulim</p>
+    <p>Kingston, Ontario &middot; from Mauritius</p>
   </footer>
 
+  <script src="scene.js" defer></script>
   <script src="main.js" defer></script>
 </body>
 </html>
